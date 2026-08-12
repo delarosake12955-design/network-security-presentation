@@ -1,0 +1,998 @@
+/* ==========================================
+   SLIDE 2 — FUTURISTIC NETWORK SECURITY
+   LEARNING OBJECTIVES
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    font-family: "Poppins", "Montserrat", Arial, sans-serif;
+
+    background: #01040b;
+}
+
+
+/* ==========================================
+   MAIN SLIDE
+========================================== */
+
+.slide {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    background:
+        radial-gradient(
+            circle at 82% 48%,
+            rgba(0, 210, 255, 0.24),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 8% 85%,
+            rgba(0, 100, 255, 0.18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(0, 170, 255, 0.07),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #01040a 0%,
+            #031322 50%,
+            #01060d 100%
+        );
+}
+
+
+/* ==========================================
+   FUTURISTIC GRID
+========================================== */
+
+.slide::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 210, 255, 0.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 210, 255, 0.08) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    opacity: 0.45;
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 15%,
+            transparent 80%
+        );
+
+    animation: gridMove 12s linear infinite;
+
+    z-index: 0;
+}
+
+@keyframes gridMove {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 45px 45px;
+    }
+}
+
+
+/* ==========================================
+   NEON TOP BORDER
+========================================== */
+
+.slide::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #007dff,
+            #00eaff,
+            #007dff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px #00c8ff,
+        0 0 20px #00c8ff,
+        0 0 50px rgba(0, 191, 255, 0.8);
+
+    z-index: 50;
+}
+
+
+/* ==========================================
+   BACKGROUND ENERGY GLOW
+========================================== */
+
+.background-glow {
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    right: -180px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 225, 255, 0.30) 0%,
+            rgba(0, 191, 255, 0.15) 25%,
+            transparent 68%
+        );
+
+    filter: blur(18px);
+
+    z-index: 1;
+
+    animation:
+        energyPulse 4s ease-in-out infinite;
+}
+
+@keyframes energyPulse {
+
+    0%,
+    100% {
+        opacity: 0.55;
+
+        transform:
+            translateY(-50%)
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translateY(-50%)
+            scale(1.12);
+    }
+}
+
+
+/* ==========================================
+   BACKGROUND HOLOGRAM RINGS
+========================================== */
+
+.background-glow::before {
+    content: "";
+
+    position: absolute;
+
+    width: 520px;
+    height: 520px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(0, 220, 255, 0.32);
+
+    box-shadow:
+        0 0 20px rgba(0, 210, 255, 0.20),
+        inset 0 0 40px rgba(0, 210, 255, 0.08);
+
+    animation:
+        ringPulse 3s ease-in-out infinite;
+}
+
+.background-glow::after {
+    content: "";
+
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    border: 1px dashed rgba(0, 210, 255, 0.18);
+
+    animation:
+        outerRotation 22s linear infinite;
+}
+
+@keyframes ringPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.05);
+    }
+}
+
+@keyframes outerRotation {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            rotate(0deg);
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            rotate(360deg);
+    }
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+    position: absolute;
+
+    top: 35px;
+    left: 6%;
+    right: 6%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    z-index: 20;
+}
+
+
+/* ==========================================
+   MODULE LABEL
+========================================== */
+
+.slide-label {
+    position: relative;
+
+    color: #61eaff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 4px;
+
+    text-shadow:
+        0 0 8px #00d9ff,
+        0 0 18px rgba(0, 191, 255, 0.5);
+}
+
+.slide-label::before {
+    content: "";
+
+    display: inline-block;
+
+    width: 25px;
+    height: 2px;
+
+    margin-right: 10px;
+
+    vertical-align: middle;
+
+    background: #00d9ff;
+
+    box-shadow:
+        0 0 8px #00d9ff,
+        0 0 18px #00bfff;
+}
+
+
+/* ==========================================
+   SLIDE NUMBER
+========================================== */
+
+.slide-number {
+    color: #52758d;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 8px rgba(0, 191, 255, 0.2);
+}
+
+
+/* ==========================================
+   TITLE AREA
+========================================== */
+
+.title-area {
+    position: absolute;
+
+    left: 6%;
+    top: 100px;
+
+    z-index: 20;
+}
+
+
+.eyebrow {
+    color: #00d5ff;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 8px #00d9ff,
+        0 0 20px rgba(0, 191, 255, 0.5);
+}
+
+
+h1 {
+    font-size: clamp(42px, 4vw, 65px);
+
+    line-height: 0.95;
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 15px rgba(255, 255, 255, 0.12);
+}
+
+
+h1 span {
+    display: block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #7cefff,
+            #00c8ff,
+            #008cff
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(0, 207, 255, 0.6)
+        );
+}
+
+
+.subtitle {
+    margin-top: 15px;
+
+    color: #7895aa;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   OBJECTIVES GRID
+========================================== */
+
+.objectives {
+    position: absolute;
+
+    left: 6%;
+    top: 280px;
+
+    width: 58%;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    z-index: 20;
+}
+
+
+/* ==========================================
+   OBJECTIVE CARD
+========================================== */
+
+.objective-card {
+    position: relative;
+
+    min-height: 150px;
+
+    padding: 22px;
+
+    display: grid;
+
+    grid-template-columns: 45px 45px 1fr;
+
+    gap: 12px;
+
+    align-items: start;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(3, 42, 65, 0.72),
+            rgba(2, 12, 23, 0.55)
+        );
+
+    border: 1px solid rgba(0, 191, 255, 0.20);
+
+    border-left: 2px solid #00bfff;
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 0 12px rgba(0, 191, 255, 0.04),
+        0 15px 40px rgba(0, 0, 0, 0.30),
+        inset 0 0 25px rgba(0, 191, 255, 0.025);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* ==========================================
+   CARD SCANNING LIGHT
+========================================== */
+
+.objective-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 217, 255, 0.08),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        cardScan 5s linear infinite;
+}
+
+@keyframes cardScan {
+
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+
+/* ==========================================
+   CARD CORNER
+========================================== */
+
+.objective-card::after {
+    content: "";
+
+    position: absolute;
+
+    right: 0;
+    top: 0;
+
+    width: 30px;
+    height: 30px;
+
+    border-top: 1px solid #00d9ff;
+    border-right: 1px solid #00d9ff;
+
+    box-shadow:
+        0 0 8px rgba(0, 217, 255, 0.5);
+}
+
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+.objective-card:hover {
+    transform:
+        translateY(-7px)
+        scale(1.015);
+
+    border-color:
+        rgba(0, 225, 255, 0.65);
+
+    box-shadow:
+        0 0 15px rgba(0, 191, 255, 0.18),
+        0 0 40px rgba(0, 191, 255, 0.08),
+        0 20px 45px rgba(0, 0, 0, 0.4),
+        inset 0 0 25px rgba(0, 191, 255, 0.05);
+}
+
+
+/* ==========================================
+   NUMBER
+========================================== */
+
+.number {
+    color: #477189;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 0 8px rgba(0, 191, 255, 0.15);
+}
+
+
+/* ==========================================
+   ICON
+========================================== */
+
+.icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #70edff;
+
+    font-size: 20px;
+
+    border: 1px solid rgba(0, 220, 255, 0.5);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 210, 255, 0.12),
+            rgba(0, 100, 180, 0.03)
+        );
+
+    box-shadow:
+        0 0 8px rgba(0, 191, 255, 0.25),
+        0 0 20px rgba(0, 191, 255, 0.08),
+        inset 0 0 12px rgba(0, 191, 255, 0.08);
+
+    text-shadow:
+        0 0 8px #00d9ff,
+        0 0 18px #00bfff;
+
+    animation:
+        iconPulse 2.5s ease-in-out infinite;
+}
+
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px rgba(0, 191, 255, 0.20),
+            0 0 20px rgba(0, 191, 255, 0.05);
+    }
+
+    50% {
+        box-shadow:
+            0 0 12px rgba(0, 191, 255, 0.45),
+            0 0 28px rgba(0, 191, 255, 0.15);
+    }
+}
+
+
+/* ==========================================
+   OBJECTIVE TITLE
+========================================== */
+
+.objective-text h2 {
+    margin-bottom: 8px;
+
+    color: #eafaff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    text-shadow:
+        0 0 8px rgba(140, 235, 255, 0.12);
+}
+
+
+/* ==========================================
+   OBJECTIVE DESCRIPTION
+========================================== */
+
+.objective-text p {
+    color: #7895a9;
+
+    font-size: 11px;
+
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   RIGHT VISUAL
+========================================== */
+
+.visual {
+    position: absolute;
+
+    right: 5%;
+    top: 52%;
+
+    transform: translateY(-50%);
+
+    width: 390px;
+    height: 390px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+}
+
+
+/* ==========================================
+   IMAGE
+========================================== */
+
+.visual img {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    z-index: 5;
+
+    filter:
+        drop-shadow(
+            0 0 10px
+            rgba(0, 225, 255, 0.95)
+        )
+        drop-shadow(
+            0 0 25px
+            rgba(0, 191, 255, 0.75)
+        )
+        drop-shadow(
+            0 0 65px
+            rgba(0, 140, 255, 0.45)
+        );
+
+    animation:
+        visualFloat 5s ease-in-out infinite;
+}
+
+
+@keyframes visualFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            translateY(-10px)
+            scale(1.025);
+    }
+}
+
+
+/* ==========================================
+   VISUAL RING
+========================================== */
+
+.visual-ring {
+    position: absolute;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+
+/* Inner */
+
+.ring-one {
+    width: 320px;
+    height: 320px;
+
+    border:
+        1px solid
+        rgba(0, 220, 255, 0.45);
+
+    box-shadow:
+        0 0 15px rgba(0, 191, 255, 0.20),
+        inset 0 0 20px rgba(0, 191, 255, 0.08);
+
+    animation:
+        ringSpinOne 12s linear infinite;
+}
+
+
+/* Outer */
+
+.ring-two {
+    width: 420px;
+    height: 420px;
+
+    border:
+        1px dashed
+        rgba(0, 191, 255, 0.28);
+
+    box-shadow:
+        0 0 20px rgba(0, 191, 255, 0.10);
+
+    animation:
+        ringSpinTwo 22s linear infinite;
+}
+
+
+@keyframes ringSpinOne {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes ringSpinTwo {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0deg);
+    }
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navigation {
+    position: absolute;
+
+    bottom: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 9px 14px;
+
+    color: #75eaff;
+
+    text-decoration: none;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    border:
+        1px solid
+        rgba(0, 191, 255, 0.20);
+
+    background:
+        rgba(0, 150, 220, 0.04);
+
+    box-shadow:
+        0 0 12px rgba(0, 191, 255, 0.05);
+
+    backdrop-filter: blur(8px);
+
+    z-index: 30;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+
+.previous {
+    left: 6%;
+}
+
+
+.next {
+    right: 6%;
+}
+
+
+.navigation:hover {
+    color: #ffffff;
+
+    border-color:
+        rgba(0, 217, 255, 0.6);
+
+    box-shadow:
+        0 0 15px rgba(0, 191, 255, 0.25),
+        0 0 30px rgba(0, 191, 255, 0.08);
+
+    text-shadow:
+        0 0 10px #00d9ff;
+}
+
+
+.previous:hover {
+    transform:
+        translateX(-6px);
+}
+
+
+.next:hover {
+    transform:
+        translateX(6px);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .objectives {
+        width: 62%;
+    }
+
+    .visual {
+        right: 1%;
+
+        width: 300px;
+        height: 300px;
+    }
+
+    .ring-one {
+        width: 260px;
+        height: 260px;
+    }
+
+    .ring-two {
+        width: 330px;
+        height: 330px;
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .title-area {
+        left: 5%;
+        top: 90px;
+    }
+
+    .objectives {
+        left: 5%;
+        top: 230px;
+
+        width: 90%;
+
+        grid-template-columns: 1fr;
+    }
+
+    .visual {
+        opacity: 0.12;
+
+        right: -80px;
+        bottom: -50px;
+
+        top: auto;
+
+        transform: none;
+    }
+}

@@ -1,0 +1,1071 @@
+/* ==========================================
+   SLIDE 5 — TYPES OF NETWORK ATTACKS
+   CYBER ATTACK MATRIX
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+body {
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    font-family: "Poppins", "Montserrat", Arial, sans-serif;
+
+    background: #01040a;
+}
+
+
+/* ==========================================
+   MAIN SLIDE
+========================================== */
+
+.slide {
+    position: relative;
+
+    width: 100vw;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 53%,
+            rgba(0, 200, 255, 0.18),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 10% 80%,
+            rgba(0, 90, 255, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #01040a,
+            #031522,
+            #01050b
+        );
+
+    color: white;
+}
+
+
+/* ==========================================
+   GRID
+========================================== */
+
+.cyber-grid {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(0, 200, 255, 0.07) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 200, 255, 0.07) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+
+    mask-image:
+        radial-gradient(
+            circle at center,
+            black,
+            transparent 80%
+        );
+
+    animation:
+        gridMove 12s linear infinite;
+}
+
+
+@keyframes gridMove {
+
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 45px 45px;
+    }
+}
+
+
+/* ==========================================
+   TOP LINE
+========================================== */
+
+.slide::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #008cff,
+            #00eaff,
+            #008cff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 10px #00d9ff,
+        0 0 35px rgba(0, 210, 255, 0.8);
+
+    z-index: 50;
+}
+
+
+/* ==========================================
+   BACKGROUND GLOW
+========================================== */
+
+.background-glow {
+    position: absolute;
+
+    width: 650px;
+    height: 650px;
+
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(0, 225, 255, 0.25),
+            transparent 65%
+        );
+
+    filter: blur(25px);
+
+    animation:
+        coreGlow 4s ease-in-out infinite;
+}
+
+
+@keyframes coreGlow {
+
+    0%,
+    100% {
+        opacity: 0.55;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1.12);
+    }
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.header {
+    position: absolute;
+
+    top: 32px;
+    left: 6%;
+    right: 6%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    z-index: 20;
+}
+
+
+.module {
+    color: #60eaff;
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 10px #00d9ff;
+}
+
+
+.slide-number {
+    color: #52758d;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+}
+
+
+/* ==========================================
+   TITLE
+========================================== */
+
+.title-area {
+    position: absolute;
+
+    left: 6%;
+    top: 90px;
+
+    z-index: 20;
+}
+
+
+.eyebrow {
+    color: #00d9ff;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 10px #00d9ff;
+}
+
+
+h1 {
+    font-size: clamp(40px, 3.8vw, 60px);
+
+    line-height: 0.95;
+
+    font-weight: 900;
+
+    letter-spacing: -1px;
+}
+
+
+h1 span {
+    display: block;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #7cefff,
+            #00c8ff
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(0, 210, 255, 0.5)
+        );
+}
+
+
+.subtitle {
+    margin-top: 13px;
+
+    color: #718da2;
+
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   ATTACK MATRIX
+========================================== */
+
+.attack-matrix {
+    position: absolute;
+
+    left: 6%;
+    right: 6%;
+
+    top: 265px;
+    bottom: 85px;
+
+    z-index: 15;
+}
+
+
+/* ==========================================
+   ATTACK CARDS
+========================================== */
+
+.attack-card {
+    position: absolute;
+
+    width: 255px;
+    min-height: 135px;
+
+    padding: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(3, 39, 60, 0.78),
+            rgba(1, 12, 22, 0.60)
+        );
+
+    border:
+        1px solid
+        rgba(0, 191, 255, 0.2);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(0, 0, 0, 0.3);
+
+    overflow: hidden;
+
+    transition:
+        0.35s ease;
+}
+
+
+.attack-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 80%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 220, 255, 0.09),
+            transparent
+        );
+
+    transform: skewX(-20deg);
+
+    animation:
+        cardScan 5s linear infinite;
+}
+
+
+@keyframes cardScan {
+
+    0% {
+        left: -100%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+
+/* ==========================================
+   CARD POSITIONS
+========================================== */
+
+.attack-one {
+    left: 0;
+    top: 0;
+
+    border-left:
+        2px solid #00c8ff;
+}
+
+
+.attack-two {
+    right: 0;
+    top: 0;
+
+    border-right:
+        2px solid #00c8ff;
+}
+
+
+.attack-three {
+    left: 0;
+    bottom: 0;
+
+    border-left:
+        2px solid #00c8ff;
+}
+
+
+.attack-four {
+    right: 0;
+    bottom: 0;
+
+    border-right:
+        2px solid #00c8ff;
+}
+
+
+/* ==========================================
+   CARD HOVER
+========================================== */
+
+.attack-card:hover {
+    transform:
+        scale(1.04)
+        translateY(-5px);
+
+    border-color:
+        rgba(0, 225, 255, 0.65);
+
+    box-shadow:
+        0 0 25px
+        rgba(0, 191, 255, 0.18),
+        0 20px 45px
+        rgba(0, 0, 0, 0.4);
+}
+
+
+/* ==========================================
+   CARD NUMBER
+========================================== */
+
+.card-number {
+    color: #486c81;
+
+    font-size: 10px;
+
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+}
+
+
+/* ==========================================
+   ATTACK ICON
+========================================== */
+
+.attack-icon {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #72edff;
+
+    border:
+        1px solid
+        rgba(0, 217, 255, 0.45);
+
+    background:
+        rgba(0, 191, 255, 0.06);
+
+    font-size: 17px;
+
+    text-shadow:
+        0 0 10px #00d9ff;
+
+    box-shadow:
+        0 0 15px
+        rgba(0, 191, 255, 0.12);
+
+    animation:
+        iconPulse 2s ease-in-out infinite;
+}
+
+
+@keyframes iconPulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 8px
+            rgba(0, 191, 255, 0.1);
+    }
+
+    50% {
+        box-shadow:
+            0 0 20px
+            rgba(0, 191, 255, 0.3);
+    }
+}
+
+
+/* ==========================================
+   CARD TITLE
+========================================== */
+
+.attack-card h2 {
+    color: #e9faff;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 9px;
+}
+
+
+/* ==========================================
+   CARD TEXT
+========================================== */
+
+.attack-card p {
+    color: #718da2;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+    width: 190px;
+}
+
+
+/* ==========================================
+   CENTER NETWORK
+========================================== */
+
+.network-core {
+    position: absolute;
+
+    left: 50%;
+    top: 55%;
+
+    width: 300px;
+    height: 300px;
+
+    transform:
+        translate(-50%, -50%);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+}
+
+
+/* ==========================================
+   CORE IMAGE
+========================================== */
+
+.core-center {
+    position: relative;
+
+    width: 180px;
+    height: 180px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 5;
+}
+
+
+.core-center img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            rgba(0, 220, 255, 1)
+        )
+        drop-shadow(
+            0 0 35px
+            rgba(0, 191, 255, 0.7)
+        )
+        drop-shadow(
+            0 0 65px
+            rgba(0, 150, 255, 0.35)
+        );
+
+    animation:
+        coreFloat 4s ease-in-out infinite;
+}
+
+
+@keyframes coreFloat {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* ==========================================
+   CORE RINGS
+========================================== */
+
+.core-ring {
+    position: absolute;
+
+    border-radius: 50%;
+}
+
+
+.ring-one {
+    width: 210px;
+    height: 210px;
+
+    border:
+        1px solid
+        rgba(0, 225, 255, 0.45);
+
+    animation:
+        rotateOne 10s linear infinite;
+}
+
+
+.ring-two {
+    width: 270px;
+    height: 270px;
+
+    border:
+        1px dashed
+        rgba(0, 191, 255, 0.3);
+
+    animation:
+        rotateTwo 17s linear infinite;
+}
+
+
+.ring-three {
+    width: 320px;
+    height: 320px;
+
+    border:
+        1px dotted
+        rgba(0, 220, 255, 0.18);
+
+    animation:
+        rotateThree 22s linear infinite;
+}
+
+
+@keyframes rotateOne {
+
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+@keyframes rotateTwo {
+
+    from {
+        transform: rotate(360deg);
+    }
+
+    to {
+        transform: rotate(0);
+    }
+}
+
+
+@keyframes rotateThree {
+
+    from {
+        transform: rotate(0);
+    }
+
+    to {
+        transform: rotate(-360deg);
+    }
+}
+
+
+/* ==========================================
+   NETWORK NODES
+========================================== */
+
+.network-node {
+    position: absolute;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #c7faff;
+
+    box-shadow:
+        0 0 8px #ffffff,
+        0 0 16px #00d9ff,
+        0 0 30px #00bfff;
+
+    animation:
+        nodePulse 2s ease-in-out infinite;
+
+    z-index: 15;
+}
+
+
+.node-one {
+    top: 0;
+    left: 146px;
+}
+
+
+.node-two {
+    right: 0;
+    top: 146px;
+
+    animation-delay: 0.5s;
+}
+
+
+.node-three {
+    bottom: 0;
+    left: 146px;
+
+    animation-delay: 1s;
+}
+
+
+.node-four {
+    left: 0;
+    top: 146px;
+
+    animation-delay: 1.5s;
+}
+
+
+@keyframes nodePulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+
+        transform: scale(1.4);
+    }
+}
+
+
+/* ==========================================
+   ATTACK CONNECTION LINES
+========================================== */
+
+.attack-line {
+    position: absolute;
+
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            #00d9ff,
+            transparent
+        );
+
+    box-shadow:
+        0 0 8px #00bfff;
+
+    transform-origin: left;
+
+    z-index: 8;
+}
+
+
+.line-one {
+    width: 190px;
+
+    left: 29%;
+
+    top: 40%;
+
+    transform: rotate(18deg);
+}
+
+
+.line-two {
+    width: 190px;
+
+    right: 29%;
+
+    top: 40%;
+
+    transform: rotate(162deg);
+}
+
+
+.line-three {
+    width: 190px;
+
+    left: 29%;
+
+    bottom: 31%;
+
+    transform: rotate(-18deg);
+}
+
+
+.line-four {
+    width: 190px;
+
+    right: 29%;
+
+    bottom: 31%;
+
+    transform: rotate(198deg);
+}
+
+
+/* ==========================================
+   STATUS
+========================================== */
+
+.status {
+    position: absolute;
+
+    left: 6%;
+    bottom: 68px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: #52758d;
+
+    font-size: 9px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    z-index: 20;
+}
+
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #00e5ff;
+
+    box-shadow:
+        0 0 7px #00e5ff,
+        0 0 18px #00bfff;
+
+    animation:
+        statusPulse 1.5s infinite;
+}
+
+
+.status-line {
+    width: 30px;
+    height: 1px;
+
+    background: #00bfff;
+
+    box-shadow:
+        0 0 8px #00bfff;
+}
+
+
+@keyframes statusPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ==========================================
+   NAVIGATION
+========================================== */
+
+.navigation {
+    position: absolute;
+
+    bottom: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 9px 14px;
+
+    color: #75eaff;
+
+    text-decoration: none;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    border:
+        1px solid
+        rgba(0, 191, 255, 0.2);
+
+    background:
+        rgba(0, 150, 220, 0.04);
+
+    backdrop-filter: blur(8px);
+
+    transition:
+        0.3s ease;
+
+    z-index: 30;
+}
+
+
+.previous {
+    left: 6%;
+}
+
+
+.next {
+    right: 6%;
+}
+
+
+.navigation:hover {
+    color: white;
+
+    border-color:
+        rgba(0, 217, 255, 0.65);
+
+    box-shadow:
+        0 0 15px
+        rgba(0, 191, 255, 0.25);
+
+    text-shadow:
+        0 0 10px #00d9ff;
+}
+
+
+.previous:hover {
+    transform: translateX(-6px);
+}
+
+
+.next:hover {
+    transform: translateX(6px);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+
+    .attack-card {
+        width: 220px;
+    }
+
+    .network-core {
+        transform:
+            translate(-50%, -50%)
+            scale(0.85);
+    }
+}
+
+
+@media (max-width: 800px) {
+
+    .title-area {
+        left: 5%;
+        top: 85px;
+    }
+
+    .attack-matrix {
+        left: 5%;
+        right: 5%;
+
+        top: 220px;
+    }
+
+    .attack-card {
+        width: 190px;
+        min-height: 120px;
+    }
+
+    .network-core {
+        opacity: 0.12;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.8);
+    }
+
+    .attack-line {
+        display: none;
+    }
+
+    .status {
+        display: none;
+    }
+}
